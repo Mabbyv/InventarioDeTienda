@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="https://jakarta.ee/xml/ns/jakartaee/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="https://jakarta.ee/xml/ns/jakartaee/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.verificarSesion}" />
+</f:metadata>
+
+<h:body>
+
+    <h:form>
+
+        <p:panel header="Gestión de Productos">
+
+            <p:inputText value="#{productoBean.producto.nombre}" placeholder="Nombre"/>
+
+            <p:inputNumber value="#{productoBean.producto.precio}" currency="USD" />
+
+            <p:spinner value="#{productoBean.producto.stock}" min="0"/>
+
+            <p:inputTextarea value="#{productoBean.producto.imagen}" placeholder="URL Imagen"/>
+
+            <p:commandButton value="Guardar"
+                             action="#{productoBean.guardar}"
+                             update="@form"/>
+
+            <p:dataTable value="#{productoBean.lista}" var="p" paginator="true" rows="5">
+
+                <p:column headerText="Nombre">#{p.nombre}</p:column>
+                <p:column headerText="Precio">$#{p.precio}</p:column>
+                <p:column headerText="Stock">#{p.stock}</p:column>
+
+                <p:column headerText="Imagen">
+                    <p:commandLink value="Ver"
+                                   oncomplete="PF('imgDlg').show()"
+                                   update=":formImg">
+                        <f:setPropertyActionListener value="#{p}" target="#{productoBean.producto}" />
+                    </p:commandLink>
+                </p:column>
+
+                <p:column>
+                    <p:commandButton value="Editar"
+                                     action="#{productoBean.seleccionar(p)}"
+                                     update="@form" />
+                </p:column>
+
+                <p:column>
+                    <p:commandButton value="Eliminar"
+                                     action="#{productoBean.eliminar(p.id)}"
+                                     update="@form" />
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+        <!-- Modal de imagen -->
+        <p:dialog widgetVar="imgDlg" modal="true" header="Imagen del producto" id="formImg">
+            <h:graphicImage value="#{productoBean.producto.imagen}" width="200" />
+        </p:dialog>
+
+    </h:form>
+
+</h:body>
+</html>
